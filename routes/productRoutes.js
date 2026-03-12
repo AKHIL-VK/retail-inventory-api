@@ -4,15 +4,17 @@ const router = express.Router();
 const {
   addProduct,
   getAllProducts,
+  getProductById,
   updateProduct,
   deleteProduct,
-  searchProducts
+  searchProducts,
+  filterByCategory
 } = require('../controllers/productController');
 
-// Make sure search route comes before /:id route to not confuse 'search' with an ID
 router.route('/search').get(searchProducts);
+router.route('/category').get(filterByCategory);
 
 router.route('/').get(getAllProducts).post(addProduct);
-router.route('/:id').put(updateProduct).delete(deleteProduct);
+router.route('/:id').get(getProductById).put(updateProduct).delete(deleteProduct);
 
 module.exports = router;

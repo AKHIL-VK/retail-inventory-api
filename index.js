@@ -1,4 +1,5 @@
-require('dotenv').config();
+require("dotenv").config();
+console.log(process.env.MONGO_URI);
 const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
@@ -16,7 +17,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 // Routes
-app.use('/api/products', productRoutes);
+app.use('/products', productRoutes);
 
 // Root route
 app.get('/', (req, res) => {
